@@ -1,31 +1,45 @@
-# E-Commerce Sales & Forecasting
+# E-commerce Sales and Demand Analysis
 
-Digital commerce intelligence presented as a responsive, interactive dashboard.
+## Project overview
+This Power BI project analyzes e-commerce sales and demand analysis using a documented synthetic practice dataset. It is designed to demonstrate data preparation, data modelling, DAX measures, business-focused visuals, and insight communication.
 
-## Eight dashboard pages
-1. Overview
-2. Revenue Trends
-3. Forecast Lab
-4. Products
-5. Customers
-6. Channels
-7. Orders
-8. Profitability
+> **Data note:** The included CSV contains generated synthetic practice records for portfolio demonstration. It is not real company, customer, patient, banking, or operational data. Do not present its results as actual business performance.
 
-## Included
-- Eight navigable dashboard pages
-- KPI cards, SVG trend charts, contribution bars and detail tables
-- Responsive desktop and mobile layout
-- Lightweight HTML, CSS and JavaScript; no build tools or external libraries
-- Period selector and dashboard navigation
+## Repository structure
+- `Dataset/ecommerce_sales_dataset.csv` — source data for Power BI
+- `PowerBI/` — save the completed Power BI Desktop report here as `E-Commerce-Sales-Forecasting-Dashboard.pbix`
+- `README.md` — project documentation and build guide
 
-## Run
-Open `index.html` in a modern web browser.
+## Dataset
+- 48 monthly records covering January 2023 to December 2026
+- One row per monthly reporting period (with the relevant business dimensions)
+- CSV format; import using **Home → Get data → Text/CSV** in Power BI Desktop
+- Date column should be set to the Date data type; numeric fields should be set to whole number or decimal as appropriate
 
-## Publish with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Choose **Deploy from a branch**.
-3. Select `main` and `/ (root)`, then save.
+## Suggested report pages and visuals
+Monthly revenue and orders combo chart; channel revenue clustered bars; conversion funnel; category mix donut; monthly trend with forecast scenario.
 
-## Data disclaimer
-All figures are illustrative synthetic demo values. They are not actual company results, audited financial information, patient records, customer records, or operational data. Replace them with a documented, appropriately licensed dataset before making real-world claims or decisions.
+## Suggested DAX measures
+```DAX
+Total Revenue = SUM(Ecommerce[Revenue])
+Total Orders = SUM(Ecommerce[Orders])
+Conversion Rate = DIVIDE(SUM(Ecommerce[Conversions]),SUM(Ecommerce[Clicks]))
+Return Rate = DIVIDE(SUM(Ecommerce[Returns]),SUM(Ecommerce[Orders]))
+```
+
+Replace table names in the measures with the name assigned during import. Create a proper Date table and relate it to the dataset Date column before building time-intelligence measures.
+
+## Build the Power BI report
+1. Open Power BI Desktop and import the CSV from `Dataset/`.
+2. Set correct data types and check for blanks, duplicates, and invalid values.
+3. Create a Date table and establish the relationship to the dataset.
+4. Add the suggested measures and build the report pages using the chart plan above.
+5. Apply an industry-appropriate theme and add slicers for Date and relevant business dimensions.
+6. Validate totals against the source CSV.
+7. Save the report as `PowerBI/E-Commerce-Sales-Forecasting-Dashboard.pbix` and upload it to this repository.
+
+## Tools
+Power BI Desktop · Power Query · DAX · CSV
+
+## Portfolio note
+This repository currently provides the dataset and implementation guide. The `.pbix` report is **not included yet** until it has been created and saved from Power BI Desktop.
